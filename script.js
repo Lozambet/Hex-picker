@@ -102,7 +102,6 @@ function hex_to_hsla(hex) {
     }
 }
 
-
 function update_view(){
     const hex = hslToHex(
     list[0].track_El.value,
@@ -110,7 +109,38 @@ function update_view(){
     list[2].track_El.value,
     list[3].track_El.value)
     input.setAttribute('value', `${hex}`)
-    col_preview.style.backgroundColor=hex}
+    col_preview.style.backgroundColor=hex
+    list[0].track_El.style.background=`
+    linear-gradient(
+        to right,
+        ${hslToHex(0, list[1].track_El.value, list[2].track_El.value)} 0%,
+        ${hslToHex(72, list[1].track_El.value, list[2].track_El.value)} 20%,
+        ${hslToHex(144, list[1].track_El.value, list[2].track_El.value)} 40%,
+        ${hslToHex(216, list[1].track_El.value, list[2].track_El.value)} 60%,
+        ${hslToHex(288, list[1].track_El.value, list[2].track_El.value)} 80%,
+        ${hslToHex(0, list[1].track_El.value, list[2].track_El.value)} 100%
+        )`
+    list[1].track_El.style.background=`
+    linear-gradient(
+        to right,
+        ${hslToHex(list[0].track_El.value,0 , list[2].track_El.value)} 0%,
+        ${hslToHex(list[0].track_El.value,20 , list[2].track_El.value)} 20%,
+        ${hslToHex(list[0].track_El.value,40 , list[2].track_El.value)} 40%,
+        ${hslToHex(list[0].track_El.value,60 , list[2].track_El.value)} 60%,
+        ${hslToHex(list[0].track_El.value,80 , list[2].track_El.value)} 80%,
+        ${hslToHex(list[0].track_El.value,100 , list[2].track_El.value)} 100%
+        )`
+    list[2].track_El.style.background=`
+    linear-gradient(
+        to right,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 0)} 0%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 20)} 20%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 40)} 40%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 60)} 60%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 80)} 80%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, 100)} 100%
+        )`
+}
     
 const list=[
     new slider('Hue', 0, 360, 1, 330),
@@ -124,6 +154,8 @@ for (const el of list){
 }
 
 update_view()
+
+
 
 list.forEach((x)=>x.track_El.addEventListener('input',()=>{
     update_view()

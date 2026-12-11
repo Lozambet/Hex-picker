@@ -84,3 +84,12 @@ input[type='range'][id='Hue-track']::-webkit-slider-runnable-track{
     flex-direction: column;
     gap: 24px;
 }
+#title{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+#palette{
+    height: 20px;
+}
