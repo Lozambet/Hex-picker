@@ -1,6 +1,8 @@
 const sliders = document.getElementById('sliders')
 const input = document.getElementById('input')
 const col_preview = document.getElementById('col-preview')
+const card1 = document.getElementById('card1')
+const theme_switch = document.getElementById('theme-switch')
 
 class slider {
     constructor(label, min, max, step=1, start_value){
@@ -140,6 +142,12 @@ function update_view(){
         ${hslToHex(list[0].track_El.value, list[1].track_El.value, 80)} 80%,
         ${hslToHex(list[0].track_El.value, list[1].track_El.value, 100)} 100%
         )`
+    list[3].track_El.style.background=`
+    linear-gradient(
+        to right,
+        ${getComputedStyle(card1).backgroundColor} 0%,
+        ${hslToHex(list[0].track_El.value, list[1].track_El.value, list[2].track_El.value)} 100%
+        )`
 }
     
 const list=[
@@ -173,3 +181,5 @@ input.addEventListener('input',()=>{
     list[3].outp_El.textContent = hsla.a
     update_view()
 })
+
+theme_switch.addEventListener('click',()=>{update_view()})
