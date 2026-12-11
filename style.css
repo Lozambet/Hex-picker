@@ -81,7 +81,7 @@ input[type='range'][id='Hue-track']::-webkit-slider-runnable-track{
     );
 }
 #col-preview{
-    background-color: azure;
+    background-color: white;
     aspect-ratio: 1/1;
     border-radius: 24px;
 }
