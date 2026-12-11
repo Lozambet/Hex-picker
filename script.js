@@ -1,11 +1,13 @@
 const sliders = document.getElementById('sliders')
 
 class slider {
-    constructor(label){
+    constructor(label, min, max){
         this.label=label;
         this.output_id=`${label}-count`;
         this.track_id=`${label}-track`;
         this.track_El=null
+        this.min=min
+        this.max=max
     }
     html(){
         const title = document.createElement('h3')
@@ -21,9 +23,9 @@ class slider {
 
         range.setAttribute('type', 'range')
         range.setAttribute('oninput', `document.getElementById('${this.output_id}').textContent=this.value`)
-        range.setAttribute('min', '-50')
-        range.setAttribute('max', '50')
-        range.setAttribute('value', '0')
+        range.setAttribute('min', `${this.min}`)
+        range.setAttribute('max', `${this.max}`)
+        range.setAttribute('value', `${(this.max+this.min)/2}`)
         range.setAttribute('id', this.track_id)
 
         div.classList.add('slider')
@@ -34,14 +36,10 @@ class slider {
     }
 }
 
-const list=["Hue", "Saturation", 'Brightness']
-const mapped = list.map((el)=>{
-    const s = new slider(el)
-    sliders.append(s.html())
-    return s
-    }
-)
-/** @type {HTMLInputElement | null} */
-mapped.forEach((slider)=>slider.track_El.addEventListener('input', ()=>{
-    console.log(slider.track_El.value)
-}))
+sliders.append(new slider('Hue', 0, 360).html())
+sliders.append(new slider('Saturation', -50, 50).html())
+sliders.append(new slider('Brightness', 0, 100).html())
+
+// sliders.forEach((slider)=>slider.track_El.addEventListener('input', ()=>{
+//     console.log(slider.track_El.value)
+// }))
