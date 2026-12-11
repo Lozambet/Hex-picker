@@ -1,4 +1,4 @@
-const card = document.getElementById('card1')
+const sliders = document.getElementById('sliders')
 
 class slider {
     constructor(label){
@@ -26,6 +26,6 @@ class slider {
     }
 }
 
-const list=["Hue", "Saturation", 'Value']
+const list=["Hue", "Saturation", 'Brightness']
 const mapped = list.map((el)=>new slider(el).html())
-card.append(...mapped)
+sliders.append(...mapped)
