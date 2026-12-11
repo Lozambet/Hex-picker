@@ -40,7 +40,7 @@ input[type='range']::-webkit-slider-thumb{
     border-radius: 8px;
     border: none;
     outline: none;
-    padding: 8px;
+    padding: 8px 16px;
     caret-color: var(--fg-color);
     color: var(--fg-color);
     background-color: color-mix(in srgb, var(--bg-color) 60%, rgba(128, 128, 128, 1));
@@ -73,12 +73,6 @@ h2,h3,h4{
 }
 input[type='range'][id='Hue-track']::-webkit-slider-runnable-track{
     border-radius: 999px;
-    /* background: linear-gradient( */
-        to right,
-        #ff0000 0%,
-        #00a2ff 50%,
-        #3700ff 100%
-    );
 }
 #col-preview{
     background-color: white;

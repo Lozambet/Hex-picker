@@ -8,6 +8,7 @@ class slider {
         this.output_id=`${label}-count`;
         this.track_id=`${label}-track`;
         this.track_El=null
+        this.outp_El=null
         this.min=min
         this.max=max
         this.step=step
@@ -23,8 +24,8 @@ class slider {
         title.setAttribute('id', this.label)
 
         output.setAttribute('id', this.output_id)
-        
         output.textContent=`${this.start_value}`
+
         range.setAttribute('type', 'range')
         range.setAttribute('oninput', `document.getElementById('${this.output_id}').textContent=this.value`)
         range.setAttribute('min', `${this.min}`)
@@ -37,6 +38,7 @@ class slider {
         div.append(title, output, range)
 
         this.track_El=range
+        this.outp_El=output
         return div
     }
 }
@@ -58,9 +60,58 @@ function hslToHex(h, s, l, a=1) {
     const g = f(8)
     const b = f(4)
     const alpha = Math.round(a * 255)
-    
     return `#${toHex(r)}${toHex(g)}${toHex(b)}${toHex(alpha)}`}
 
+// anche questa Ai
+function hex_to_hsla(hex) {
+    hex = hex.replace('#', '')
+    if (hex.length === 3 || hex.length === 4) {
+        hex = [...hex].map(x => x + x).join('')
+    }
+    const r = parseInt(hex.slice(0, 2), 16) / 255
+    const g = parseInt(hex.slice(2, 4), 16) / 255
+    const b = parseInt(hex.slice(4, 6), 16) / 255
+    const a = hex.length === 8
+        ? parseInt(hex.slice(6, 8), 16) / 255
+        : 1
+    const max = Math.max(r, g, b)
+    const min = Math.min(r, g, b)
+    let h, s
+    const l = (max + min) / 2
+    if (max === min) {
+        h = s = 0
+    } else {
+        const d = max - min
+        s = l > 0.5
+            ? d / (2 - max - min)
+            : d / (max + min)
+
+        switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break
+            case g: h = (b - r) / d + 2; break
+            case b: h = (r - g) / d + 4; break
+        }
+
+        h *= 60
+    }
+    return {
+        h: Math.round(h),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100),
+        a: Math.round(a * 100) / 100
+    }
+}
+
+
+function update_view(){
+    const hex = hslToHex(
+    list[0].track_El.value,
+    list[1].track_El.value,
+    list[2].track_El.value,
+    list[3].track_El.value)
+    input.setAttribute('value', `${hex}`)
+    col_preview.style.backgroundColor=hex}
+    
 const list=[
     new slider('Hue', 0, 360, 1, 330),
     new slider('Saturation', 0, 100),
@@ -72,20 +123,21 @@ for (const el of list){
     sliders.append(el.html())
 }
 
-const hex = hslToHex(
-        list[0].track_El.value,
-        list[1].track_El.value,
-        list[2].track_El.value,
-        list[3].track_El.value)
+update_view()
 
-input.setAttribute('value', `${hex}`)
-col_preview.style.backgroundColor=hex
 list.forEach((x)=>x.track_El.addEventListener('input',()=>{
-    const hex = hslToHex(
-        list[0].track_El.value,
-        list[1].track_El.value,
-        list[2].track_El.value,
-        list[3].track_El.value)
-    input.setAttribute('value', `${hex}`)
-    col_preview.style.backgroundColor=hex
+    update_view()
 }))
+
+input.addEventListener('input',()=>{
+    const hsla = hex_to_hsla(input.value)
+    list[0].track_El.value = hsla.h
+    list[1].track_El.value = hsla.s
+    list[2].track_El.value = hsla.l
+    list[3].track_El.value = hsla.a
+    list[0].outp_El.textContent = hsla.h
+    list[1].outp_El.textContent = hsla.s
+    list[2].outp_El.textContent = hsla.l
+    list[3].outp_El.textContent = hsla.a
+    update_view()
+})
