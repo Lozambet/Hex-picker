@@ -1,0 +1,13 @@
+:root{
+    --font: 'Plus jakarta Sans', sans-serif;
+    --hover-color: #8585858a;
+}
+html{
+    scrollbar-width: none;
+}
+body{
+    font-family: var(--font);
+    color: var(--fg-color);
+    margin: 20px;
+    position: relative;
+}
