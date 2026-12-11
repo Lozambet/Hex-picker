@@ -2,6 +2,7 @@ const sliders = document.getElementById('sliders')
 const input = document.getElementById('input')
 const col_preview = document.getElementById('col-preview')
 const card1 = document.getElementById('card1')
+const copy = document.getElementById('copy')
 const theme_switch = document.getElementById('theme-switch')
 
 class slider {
@@ -184,3 +185,6 @@ input.addEventListener('input',()=>{
 })
 
 theme_switch.addEventListener('click',()=>{update_view()})
+copy.addEventListener('click', async()=>{
+    await navigator.clipboard.writeText(input.value.toUpperCase())
+})
