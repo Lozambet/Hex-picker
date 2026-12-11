@@ -1,12 +1,19 @@
+:root{
+    --card-dims: 400px
+}
+body>*{
+    user-select: none;
+}
 .card{
-    background-color: rebeccapurple;
+    background-color: color-mix(in srgb, var(--bg-color) 70%, rgba(128, 128, 128, 0.5));
     border-radius: 16px;
-    aspect-ratio: 4/3;
+    aspect-ratio: 16/9;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 16px;
-    gap: 16px;
-
+    grid-template-columns: 2fr 1fr;
+    padding: 24px;
+    gap: 24px;
+    width: var(--card-dims);
+    margin: 0px auto;
 }
 input[type='range']{
     width: 100%;
@@ -30,20 +37,22 @@ input[type='range']::-webkit-slider-thumb{
 input[type='text']{
     grid-column: 2;
     height: 24px;
-    margin-top: auto;
     border-radius: 8px;
     border: none;
     outline: none;
     padding: 8px;
+    caret-color: var(--fg-color);
+    color: var(--fg-color);
+    background-color: color-mix(in srgb, var(--bg-color) 1%, rgba(128, 128, 128, 0.5))
 }
 .slider{
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
-    background-color: aqua;
+    /* background-color: aqua; */
     justify-content: space-between;
 }
-h2,h3{
+h2,h3,h4{
     margin: 0;
 }
 #sliders{
@@ -53,4 +62,7 @@ h2,h3{
     flex-direction: column;
     grid-column: 1;
     justify-content: space-between;
+}
+#hex-code{
+    margin-top: auto;
 }
