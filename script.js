@@ -148,6 +148,7 @@ function update_view(){
         ${getComputedStyle(card1).backgroundColor} 0%,
         ${hslToHex(list[0].track_El.value, list[1].track_El.value, list[2].track_El.value)} 100%
         )`
+    document.documentElement.style.setProperty('--thumb-col', hslToHex(list[0].track_El.value, list[1].track_El.value, list[2].track_El.value))
 }
     
 const list=[
