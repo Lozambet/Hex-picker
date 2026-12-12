@@ -30,7 +30,7 @@ html[theme='dark'] #sun-icon{
     background-color: color-mix(in srgb, var(--bg-color, #ffffff) 70%, rgba(128, 128, 128, 0.5));
     padding: 8px 16px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     margin-bottom: 24px;
 }
