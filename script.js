@@ -174,6 +174,8 @@ for (const el of list){
 
 update_view()
 
+localStorage.setItem('hex', input.value)
+console.log(localStorage.getItem('hex'))
 
 
 list.forEach((x)=>x.track_El.addEventListener('input',()=>{
@@ -181,6 +183,14 @@ list.forEach((x)=>x.track_El.addEventListener('input',()=>{
 }))
 
 input.addEventListener('input',()=>{
+    if (input.value[0]!=='#'){
+        input.value=`#${input.value}`
+    }
+    for (let char of input.value.toUpperCase()){
+        if (!['#','0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'].includes(char)){
+            input.value=localStorage.getItem('hex')
+        }
+    }
     const hsla = hex_to_hsla(input.value)
     list[0].track_El.value = hsla.h
     list[1].track_El.value = hsla.s
@@ -190,6 +200,7 @@ input.addEventListener('input',()=>{
     list[1].outp_El.textContent = hsla.s
     list[2].outp_El.textContent = hsla.l
     list[3].outp_El.textContent = hsla.a
+    localStorage.setItem('hex', input.value)
     update_view()
 })
 
