@@ -2,6 +2,7 @@
     --thumb-col: #227ca5;
     --opacity: 1;
     --outline-col: #ffffff;
+    --card-dims: 500px
 }
 body>*{
     user-select: none;
@@ -15,7 +16,7 @@ body>*{
     grid-template-columns: 1fr 1fr;
     padding: 24px;
     gap: 24px;
-    width: var(--card-dims);
+    max-width: var(--card-dims);
     margin: 0px auto;
 }
 input[type='range']{
