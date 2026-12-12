@@ -196,4 +196,9 @@ input.addEventListener('input',()=>{
 theme_switch.addEventListener('click',()=>{update_view()})
 copy.addEventListener('click', async()=>{
     await navigator.clipboard.writeText(input.value.toUpperCase())
+    copy.classList.add('copied')
+    console.log('ok')
+    setTimeout(()=>{
+        copy.classList.remove('copied')
+    }, 850)
 })

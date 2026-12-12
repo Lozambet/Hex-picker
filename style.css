@@ -8,7 +8,7 @@ body>*{
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease
 }
 .card{
-    background-color: color-mix(in srgb, var(--bg-color) 70%, rgba(128, 128, 128, 0.5));
+    background-color: color-mix(in srgb, var(--bg-color) 70%, rgb(82, 82, 82));
     border-radius: 16px;
     aspect-ratio: 16/9;
     display: grid;
@@ -57,7 +57,7 @@ input[type='range']::-webkit-slider-thumb:active{
     padding: 8px 16px;
     caret-color: var(--fg-color);
     color: var(--fg-color);
-    background-color: color-mix(in srgb, var(--bg-color) 60%, rgba(128, 128, 128, 1));
+    background-color: color-mix(in srgb, var(--bg-color) 40%, rgb(128, 128, 128));
     text-transform: uppercase;
 }   
 .slider{
@@ -70,7 +70,7 @@ h2,h3,h4{
     margin: 0;
 }
 .slider .title{
-    color: color-mix(in srgb, var(--fg-color) 80%, color-mix(in srgb, var(--bg-color) 70%, rgba(128, 128, 128, 0.5))) ;
+    color: color-mix(in srgb, var(--fg-color) 80%, color-mix(in srgb, var(--bg-color) 70%, rgb(82, 82, 82))) ;
 } 
 #sliders{
     display: flex;
@@ -110,9 +110,7 @@ h2,h3,h4{
     height: 20px;
 }
 input[type='range']::-webkit-slider-thumb{
-    /* background-color: transparent; */
-    background-color: color-mix(in srgb, var(--thumb-col) var(--opacity), #ffffff00) ;
-    /* filter: opacity( var(--opacity)); */
+    background-color: color-mix(in srgb, var(--thumb-col) var(--opacity), color-mix(in srgb, var(--bg-color) 70%, rgb(82, 82, 82)));
     outline: 1px solid var(--outline-col)
 }
 #copy{
@@ -120,9 +118,22 @@ input[type='range']::-webkit-slider-thumb{
     grid-column: 2;
     margin-left: auto;
     border-radius: 8px;
+    display: flex;
 }
 #copy:hover{
     background-color: color-mix(in srgb, var(--bg-color, #ffffff) 50%, rgba(128, 128, 128, 0.5));
     transition: ease-out .3s;
     cursor: pointer;
+}
+#copy >[data-lucide='check']{
+    display: none;
+}
+#copy.copied > [data-lucide='check']{
+    display: inline-block;
+}
+#copy >[data-lucide='copy']{
+    display: inline-block;
+}
+#copy.copied > [data-lucide='copy']{
+    display: none;
 }
