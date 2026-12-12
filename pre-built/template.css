@@ -1,9 +1,9 @@
 html[theme='dark']{
-    --fg-color: white;
+    --fg-color: #ffffff;
     --bg-color: #1E1E1E;
 }
 html[theme='light']{
-    --bg-color: whitesmoke;
+    --bg-color: #F5F5F5;
     --fg-color: #1E1E1E;
 }
 body{

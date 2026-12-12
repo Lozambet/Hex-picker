@@ -18,13 +18,16 @@ class slider {
         this.start_value=start_value ?? (max+min)/2
     }
     html(){
-        const title = document.createElement('h3')
+        const title = document.createElement('h4')
         const output = document.createElement('h3')
         const range = document.createElement('input')
         const div = document.createElement('label')
 
         title.textContent=this.label
+        title.classList.add('title')
         title.setAttribute('id', this.label)
+        title.style.marginTop='auto'
+        title.style.marginBottom='auto'
 
         output.setAttribute('id', this.output_id)
         output.textContent=`${this.start_value}`
@@ -36,6 +39,7 @@ class slider {
         range.setAttribute('step', `${this.step}`)
         range.setAttribute('value', `${this.start_value}`)
         range.setAttribute('id', this.track_id)
+        range.style.gridTemplateRows='1fr 1fr'
 
         div.classList.add('slider')
         div.append(title, output, range)
@@ -150,6 +154,11 @@ function update_view(){
         ${hslToHex(list[0].track_El.value, list[1].track_El.value, list[2].track_El.value)} 100%
         )`
     document.documentElement.style.setProperty('--thumb-col', hslToHex(list[0].track_El.value, list[1].track_El.value, list[2].track_El.value))
+    const obj = hex_to_hsla(getComputedStyle(document.documentElement).getPropertyValue('--fg-color'))
+    obj.a=Math.abs(1-list[3].track_El.value)
+    const outl_hex=hslToHex(obj.h,obj.s,obj.l,obj.a)
+    document.documentElement.style.setProperty('--outline-col', outl_hex)
+    document.documentElement.style.setProperty('--opacity', `${list[3].track_El.value * 100}%`)
 }
     
 const list=[

@@ -17,14 +17,6 @@ Visto che hai già inserito lo slider Alpha, quando abbassi l'opacità il riquad
 
 Glow dinamico sulla preview: Oltre al bordo sottile del riquadro di anteprima, puoi aggiungere un box-shadow morbido e a bassa opacità (0 8px 24px color-mix(...)) che prende lo stesso colore selezionato, così la card sembra "illuminarsi" leggermente con la tinta scelta.
 
-3. Gerarchia tipografica e numerica
-Numeri stabili con font-variant-numeric: tabular-nums: I valori a destra delle etichette (330, 61, 34, 1) cambiano larghezza passando da 1 a 3 cifre. Con tabular-nums restano perfettamente allineati a destra senza micro-spostamenti.
-
-Distinzione visiva tra etichetta e valore: Puoi attenuare leggermente il colore delle label (Hue, Saturation, Lightness, Alpha, Hex Code) rispetto ai valori numerici e al codice esadecimale, usando un tono leggermente più tenue del --fg-color per guidare subito l'occhio sui dati principali.
-
-4. Transizione fluida del tema (Dark / Light)
-Visto che hai già il toggle in alto a sinistra con theme-switch.js, aggiungere una transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease su body, .card e sull'input esadecimale rende il passaggio tra modalità scura e chiara molto più morbido ed elegante invece dello stacco secco.
-
 5. Stato :focus-visible curato sull'input Hex
 Nell'input #destri input[type="text"] hai messo outline: none;: per non perdere pulizia visiva ma far capire subito quando stai scrivendo il codice a mano, puoi aggiungere su :focus-visible un box-shadow sottile (0 0 0 2px ...) coerente con il colore attivo o con l'accento del tema.
 
