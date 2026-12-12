@@ -11,7 +11,7 @@ body{
 }
 #theme-switch{
     padding: 8px;
-    border-radius: 10px;
+    border-radius: 8px;
     display: inline-flex;
 }
 #theme-switch:hover{
@@ -25,14 +25,14 @@ html[theme='dark'] #sun-icon{
     display: none;
 }
 #top-bar{
-    border-radius: 10px;
-    box-shadow: inset 0px 0px 15px color-mix(in srgb, var(--bg-color, #ffffff) 30%, rgba(128, 128, 128, 0.5));
+    border-radius: 8px;
+    box-shadow: inset 0px 0px 16px color-mix(in srgb, var(--bg-color, #ffffff) 30%, rgba(128, 128, 128, 0.5));
     background-color: color-mix(in srgb, var(--bg-color, #ffffff) 70%, rgba(128, 128, 128, 0.5));
-    padding: 10px 20px;
+    padding: 8px 16px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: center;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 #top-bar #theme-switch{
     justify-self: left;
